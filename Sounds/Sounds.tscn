@@ -1,0 +1,97 @@
+[gd_scene load_steps=22 format=2]
+
+[ext_resource path="res://Sounds/cursor_move.wav" type="AudioStream" id=1]
+[ext_resource path="res://Sounds/dmg_taken_small.wav" type="AudioStream" id=2]
+[ext_resource path="res://Sounds/dmg_taken_large.wav" type="AudioStream" id=3]
+[ext_resource path="res://Sounds/impair.wav" type="AudioStream" id=4]
+[ext_resource path="res://Sounds/migraine.wav" type="AudioStream" id=5]
+[ext_resource path="res://Sounds/tail_whip.wav" type="AudioStream" id=6]
+[ext_resource path="res://Sounds/dmg_dealt_small.wav" type="AudioStream" id=7]
+[ext_resource path="res://Sounds/Heal.wav" type="AudioStream" id=8]
+[ext_resource path="res://Sounds/miss.wav" type="AudioStream" id=9]
+[ext_resource path="res://Sounds/Corrode.wav" type="AudioStream" id=10]
+[ext_resource path="res://Sounds/Pierce.wav" type="AudioStream" id=11]
+[ext_resource path="res://Sounds/meditate.wav" type="AudioStream" id=12]
+[ext_resource path="res://Sounds/dmg_dealt_large.wav" type="AudioStream" id=13]
+[ext_resource path="res://Sounds/soulreap.wav" type="AudioStream" id=14]
+[ext_resource path="res://Sounds/remold.wav" type="AudioStream" id=15]
+[ext_resource path="res://Sounds/cursor_select_deny.wav" type="AudioStream" id=16]
+[ext_resource path="res://Sounds/cursor_select_confirm.wav" type="AudioStream" id=17]
+[ext_resource path="res://Sounds/SelfRepair.wav" type="AudioStream" id=18]
+[ext_resource path="res://Sounds/shockwave.wav" type="AudioStream" id=19]
+[ext_resource path="res://Sounds/Lullaby.wav" type="AudioStream" id=20]
+[ext_resource path="res://Sounds/Melody.wav" type="AudioStream" id=21]
+
+[node name="Sounds" type="Node2D"]
+
+[node name="Cursor" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 1 )
+
+[node name="confirm" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 17 )
+
+[node name="deny" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 16 )
+
+[node name="heal" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 8 )
+
+[node name="miss" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 9 )
+
+[node name="Move" type="Node2D" parent="."]
+
+[node name="corrode" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 10 )
+
+[node name="impair" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 4 )
+
+[node name="mediate" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 12 )
+
+[node name="whoosh" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 6 )
+
+[node name="pierce" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 11 )
+
+[node name="selfrepair" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 18 )
+
+[node name="shockwave" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 19 )
+
+[node name="remold" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 15 )
+
+[node name="migraine" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 5 )
+volume_db = -3.418
+
+[node name="soulreap" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 14 )
+volume_db = 2.255
+
+[node name="lullaby" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 20 )
+volume_db = 10.0
+
+[node name="melody" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource( 21 )
+volume_db = 10.0
+
+[node name="Effect_Dmg" type="Node2D" parent="."]
+
+[node name="dmg_tkn_small" type="AudioStreamPlayer2D" parent="Effect_Dmg"]
+visible = false
+stream = ExtResource( 2 )
+
+[node name="dmg_dlt_small" type="AudioStreamPlayer2D" parent="Effect_Dmg"]
+stream = ExtResource( 7 )
+
+[node name="dmg_tkn_large" type="AudioStreamPlayer2D" parent="Effect_Dmg"]
+stream = ExtResource( 3 )
+
+[node name="dmg_dlt_large" type="AudioStreamPlayer2D" parent="Effect_Dmg"]
+stream = ExtResource( 13 )

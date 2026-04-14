@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://cithp2pdd03jy"]
+
+[ext_resource type="Script" uid="uid://dxp0c5ovv3p1b" path="res://Scenes/CharacterSelect.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://cnuaupjoeh0xu" path="res://UI_Sprites/bit2d (4).ttf" id="2"]
+[ext_resource type="Texture2D" uid="uid://c284bufr5f40s" path="res://UI_Sprites/white_screen.png" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Grids.tscn" id="4"]
+[ext_resource type="AudioStream" uid="uid://ct78jmqbdsgp5" path="res://Music/menu.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://d3nvt3hl8na70" path="res://Sounds/cursor_move.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://c2ieq8tt6rrj1" path="res://Sounds/cursor_select_deny.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://b0nrckrrp1f14" path="res://Sounds/cursor_select_confirm.wav" id="8"]
+[ext_resource type="Texture2D" uid="uid://qqer1ajpddh0" path="res://UI_Sprites/menu_ui.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://dtgkym3g3p06t" path="res://UI_Sprites/Battle_poses.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://b7hai2rh5ots3" path="res://UI_Sprites/player_indicators.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://chvomc2e243rx" path="res://UI_Sprites/vs.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://sj883aqi2t8y" path="res://UI_Sprites/menu_button.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://bk66jdnsavv8y" path="res://UI_Sprites/Dual_Striders.png" id="14"]
+[ext_resource type="Script" uid="uid://co0hci2khtige" path="res://Scenes/BGcolor.gd" id="15"]
+
+[node name="CharacterSelect" type="Node2D" unique_id=1224101462]
+script = ExtResource("1")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=933009806]
+position = Vector2(128, 58)
+texture = ExtResource("14")
+
+[node name="VersionNum" type="Label" parent="." unique_id=877175586]
+offset_left = 3.0
+offset_right = 30.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("2")
+text = "v1.0.1"
+
+[node name="MainMenu" type="Node2D" parent="." unique_id=2108858019]
+
+[node name="Buttons" type="Node2D" parent="MainMenu" unique_id=2071789470]
+position = Vector2(128, 20)
+
+[node name="Button" type="Sprite2D" parent="MainMenu/Buttons" unique_id=1408598688]
+z_index = -1
+position = Vector2(0, 109)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="MainMenu/Buttons/Button" unique_id=1507631626]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Singleplayer"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button2" type="Sprite2D" parent="MainMenu/Buttons" unique_id=292522090]
+z_index = -1
+position = Vector2(0, 129)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="MainMenu/Buttons/Button2" unique_id=935877621]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Multiplayer"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button3" type="Sprite2D" parent="MainMenu/Buttons" unique_id=622179686]
+z_index = -1
+position = Vector2(0, 149)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="MainMenu/Buttons/Button3" unique_id=698039376]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Options"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button4" type="Sprite2D" parent="MainMenu/Buttons" unique_id=153308633]
+z_index = -1
+position = Vector2(0, 169)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="MainMenu/Buttons/Button4" unique_id=1441539870]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Quit Game"
+horizontal_alignment = 1
+
+[node name="Charas" type="Node2D" parent="." unique_id=191187582]
+visible = false
+
+[node name="HUD" type="Sprite2D" parent="Charas" unique_id=1198266574]
+texture = ExtResource("9")
+centered = false
+
+[node name="PlayerIndicators" type="Node2D" parent="Charas/HUD" unique_id=1269494652]
+position = Vector2(128, 0)
+
+[node name="P1" type="Sprite2D" parent="Charas/HUD/PlayerIndicators" unique_id=471471711]
+z_index = 2
+position = Vector2(-74.5, 19.5)
+texture = ExtResource("11")
+hframes = 3
+
+[node name="P2" type="Sprite2D" parent="Charas/HUD/PlayerIndicators" unique_id=2023455944]
+z_index = 2
+position = Vector2(74.5, 19.5)
+texture = ExtResource("11")
+hframes = 3
+frame = 2
+
+[node name="Versus" type="Sprite2D" parent="Charas/HUD/PlayerIndicators" unique_id=357604616]
+z_index = 1
+position = Vector2(0, 100)
+texture = ExtResource("12")
+
+[node name="Characters" type="Node2D" parent="Charas/HUD" unique_id=1575800429]
+
+[node name="Player_chara" type="Sprite2D" parent="Charas/HUD/Characters" unique_id=274392756]
+visible = false
+z_index = -1
+position = Vector2(72, 55)
+texture = ExtResource("10")
+hframes = 5
+
+[node name="Enemy_chara" type="Sprite2D" parent="Charas/HUD/Characters" unique_id=1438844975]
+visible = false
+z_index = -1
+position = Vector2(184, 55)
+texture = ExtResource("10")
+hframes = 5
+
+[node name="CharacterName" type="Label" parent="Charas/HUD" unique_id=1126890016]
+offset_left = 19.0
+offset_top = 109.0
+offset_right = 89.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+horizontal_alignment = 1
+
+[node name="RosterNum" type="Label" parent="Charas/HUD" unique_id=2045523858]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_top = -25.0
+offset_right = 14.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "0 / 4"
+horizontal_alignment = 1
+
+[node name="moves" type="Node2D" parent="Charas/HUD" unique_id=743764537]
+position = Vector2(22, 127)
+
+[node name="names" type="Node2D" parent="Charas/HUD/moves" unique_id=1592653111]
+
+[node name="Ab1_name" type="Label" parent="Charas/HUD/moves/names" unique_id=514326935]
+offset_left = 14.0
+offset_right = 36.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+
+[node name="Ab2_name" type="Label" parent="Charas/HUD/moves/names" unique_id=1054880691]
+offset_left = 14.0
+offset_top = 36.0
+offset_right = 36.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+
+[node name="Ab3_name" type="Label" parent="Charas/HUD/moves/names" unique_id=38718105]
+offset_left = 14.0
+offset_top = 72.0
+offset_right = 36.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+
+[node name="costs" type="Node2D" parent="Charas/HUD/moves" unique_id=499192341]
+
+[node name="Ab1_cost" type="Label" parent="Charas/HUD/moves/costs" unique_id=1032167551]
+offset_top = 14.0
+offset_right = 22.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+
+[node name="Ab2_cost" type="Label" parent="Charas/HUD/moves/costs" unique_id=1414353908]
+offset_top = 50.0
+offset_right = 22.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+
+[node name="Ab3_cost" type="Label" parent="Charas/HUD/moves/costs" unique_id=431136927]
+offset_top = 86.0
+offset_right = 22.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "Name"
+
+[node name="descs" type="Node2D" parent="Charas/HUD/moves" unique_id=51744]
+
+[node name="Ab1_desc" type="Label" parent="Charas/HUD/moves/descs" unique_id=1091936739]
+offset_left = 69.0
+offset_right = 215.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+theme_override_constants/line_spacing = -3
+text = "Name"
+autowrap_mode = 2
+
+[node name="Ab2_desc" type="Label" parent="Charas/HUD/moves/descs" unique_id=1926796487]
+offset_left = 69.0
+offset_top = 36.0
+offset_right = 215.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+theme_override_constants/line_spacing = -3
+text = "Name"
+autowrap_mode = 2
+
+[node name="Ab3_desc" type="Label" parent="Charas/HUD/moves/descs" unique_id=1230407052]
+offset_left = 69.0
+offset_top = 72.0
+offset_right = 214.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+theme_override_constants/line_spacing = -3
+text = "Name"
+autowrap_mode = 2
+
+[node name="CharacterHP" type="Label" parent="Charas/HUD" unique_id=1707978126]
+offset_left = 166.0
+offset_top = 109.0
+offset_right = 236.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0, 0.015686275, 0.40784314, 1)
+text = "0 HP"
+horizontal_alignment = 1
+
+[node name="Options" type="Node2D" parent="." unique_id=42679819]
+visible = false
+
+[node name="MenuSong" type="Label" parent="Options" unique_id=1150694684]
+offset_left = 56.0
+offset_top = 214.0
+offset_right = 201.0
+offset_bottom = 245.0
+theme_override_constants/line_spacing = -3
+text = "~ Menu Theme ~
+Ice Cavern Loop by: Sirkoto51"
+horizontal_alignment = 1
+
+[node name="MenuSong2" type="Label" parent="Options" unique_id=271086663]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 182.0
+offset_right = 221.0
+offset_bottom = 213.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(92, 0)
+theme_override_constants/line_spacing = -3
+text = "~ Battle Theme ~
+Anime Encounter Loop #3 by: Sirkoto51"
+horizontal_alignment = 1
+
+[node name="Buttons" type="Node2D" parent="Options" unique_id=1613169594]
+position = Vector2(128, 20)
+
+[node name="Button" type="Sprite2D" parent="Options/Buttons" unique_id=343387426]
+z_index = -1
+position = Vector2(0, 109)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="Options/Buttons/Button" unique_id=997472265]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Singleplayer"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button2" type="Sprite2D" parent="Options/Buttons" unique_id=1041329466]
+z_index = -1
+position = Vector2(0, 129)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="Options/Buttons/Button2" unique_id=1346823721]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Multiplayer"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button3" type="Sprite2D" parent="Options/Buttons" unique_id=1452864394]
+z_index = -1
+position = Vector2(0, 149)
+texture = ExtResource("13")
+hframes = 2
+
+[node name="ButtonTXT" type="Label" parent="Options/Buttons/Button3" unique_id=737115844]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -16.0
+offset_right = -44.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+text = "Back"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Menu" type="AudioStreamPlayer" parent="." unique_id=1804643720]
+stream = ExtResource("5")
+volume_db = -12.0
+
+[node name="Sounds" type="Node" parent="." unique_id=496405337]
+
+[node name="cursor" type="AudioStreamPlayer" parent="Sounds" unique_id=1053067117]
+stream = ExtResource("6")
+
+[node name="confirm" type="AudioStreamPlayer" parent="Sounds" unique_id=66759629]
+stream = ExtResource("8")
+
+[node name="deny" type="AudioStreamPlayer" parent="Sounds" unique_id=1499735851]
+stream = ExtResource("7")
+
+[node name="BG" type="Node2D" parent="." unique_id=1737152175]
+
+[node name="Grids" parent="BG" unique_id=1324768312 instance=ExtResource("4")]
+
+[node name="BGcolor" type="Sprite2D" parent="BG" unique_id=870571516]
+modulate = Color(0, 0.0156863, 0.407843, 1)
+z_index = -5
+texture = ExtResource("3")
+centered = false
+script = ExtResource("15")
+
+[connection signal="finished" from="Menu" to="." method="_on_Menu_finished"]
